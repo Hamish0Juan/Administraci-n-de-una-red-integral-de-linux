@@ -1,0 +1,16 @@
+[Unit]
+Description=Contenedor Nginx para Proyecto Final
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=docker.io/library/nginx
+ContainerName=nginx-proyecto
+PublishPort=8080:80
+Volume=/datos/web-proyecto:/usr/share/nginx/html:Z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

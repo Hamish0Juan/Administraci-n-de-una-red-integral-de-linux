@@ -1,0 +1,3 @@
+# Línea agregada para montar el disco adicional del proyecto en /datos.
+# Sustituir el UUID si se reinstala o recrea el disco.
+UUID=6167a84d-0edc-4daf-9ed9-91f8dc4dac0a /datos xfs defaults,uquota,gquota 0 0

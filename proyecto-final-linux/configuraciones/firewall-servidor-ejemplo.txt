@@ -1,0 +1,13 @@
+Servicios/puertos utilizados en el servidor:
+
+- SSH: 22/tcp
+- Cockpit: 9090/tcp
+- Servicio web contenerizado Nginx: 8080/tcp
+
+Comandos utilizados:
+
+sudo firewall-cmd --permanent --add-service=ssh
+sudo firewall-cmd --permanent --add-service=cockpit
+sudo firewall-cmd --permanent --add-port=8080/tcp
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-all

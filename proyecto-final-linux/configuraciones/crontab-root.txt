@@ -1,0 +1,2 @@
+*/5 * * * * /usr/local/bin/monitoreo_basico.sh
+0 1 * * * /usr/local/bin/respaldo_sistema.sh

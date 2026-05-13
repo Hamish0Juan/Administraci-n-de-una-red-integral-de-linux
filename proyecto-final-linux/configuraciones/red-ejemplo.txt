@@ -1,0 +1,17 @@
+Configuración de red del proyecto:
+
+Servidor:
+- Hostname: proyecto-servidor
+- IP: 192.168.122.10/24
+- Interfaz: ens2
+
+Cliente:
+- Hostname: proyecto-cliente
+- IP: 192.168.122.20/24
+- Interfaz: ens2
+
+Pruebas:
+ping -c 4 192.168.122.10
+ssh servidor@192.168.122.10
+nc -zv 192.168.122.10 9090
+curl http://192.168.122.10:8080

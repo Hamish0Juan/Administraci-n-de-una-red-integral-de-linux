@@ -1,0 +1,22 @@
+Usuarios y grupos creados para el proyecto:
+
+Grupos:
+- administradores
+- desarrollo
+- soporte
+
+Usuarios:
+- adminred: pertenece a administradores
+- devuser: pertenece a desarrollo y soporte
+- soporte1: pertenece a soporte
+
+Comandos de referencia:
+sudo groupadd administradores
+sudo groupadd desarrollo
+sudo groupadd soporte
+
+sudo useradd -m -G administradores adminred
+sudo useradd -m -G desarrollo devuser
+sudo useradd -m -G soporte soporte1
+
+sudo usermod -aG soporte devuser

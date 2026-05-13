@@ -1,0 +1,72 @@
+# Comandos para la presentación del proyecto
+
+# Host físico
+sudo virsh list --all
+sudo virsh list
+
+# Servidor
+hostnamectl
+ip a
+lsblk
+df -h
+
+# Cliente
+hostnamectl
+ip a
+ping -c 4 192.168.122.10
+ssh servidor@192.168.122.10
+
+# Usuarios y grupos
+id adminred
+id devuser
+id soporte1
+cat /etc/passwd | grep -E "adminred|devuser|soporte1"
+cat /etc/group | grep -E "administradores|desarrollo|soporte"
+
+# Permisos
+ls -ld /proyecto_red
+su - devuser
+cd /proyecto_red
+ls -l
+exit
+su - soporte1
+cd /proyecto_red
+exit
+
+# Disco y cuotas
+lsblk
+df -h
+mount | grep /datos
+sudo xfs_quota -x -c 'report -h' /datos
+sudo xfs_info /datos
+
+# Automatización y logs
+sudo crontab -l
+sudo tail -n 40 /var/log/monitoreo_basico.log
+sudo journalctl | grep monitoreo_basico | tail
+
+# Respaldos
+sudo ls -lh /respaldos/local
+sudo tail -n 20 /var/log/respaldo_sistema.log
+sudo rsync -avz /respaldos/local/ cliente@192.168.122.20:/respaldos_servidor/
+
+# Cliente: verificar respaldos
+ls -lh /respaldos_servidor
+
+# Cockpit
+systemctl status cockpit.socket
+sudo firewall-cmd --list-all
+sudo ss -tulnp | grep 9090
+
+# Cliente: validar Cockpit
+nc -zv 192.168.122.10 9090
+
+# Podman
+cat /etc/containers/systemd/nginx-proyecto.container
+sudo systemctl status nginx-proyecto.service
+sudo podman ps
+curl http://localhost:8080
+
+# Cliente: validar contenedor
+curl http://192.168.122.10:8080
+nc -zv 192.168.122.10 8080
